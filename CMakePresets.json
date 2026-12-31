@@ -89,6 +89,16 @@
       "displayName": "Debug",
       "description": "Debug build.",
       "binaryDir": "${sourceDir}/build/debug-msvc"
+    },
+    {
+      "name": "build-release-msvc-vr",
+      "inherits": "build-release-msvc",
+      "cacheVariables": {
+        "BUILD_SKYRIMVR": "ON"
+      },
+      "displayName": "Release VR",
+      "description": "Optimized release build for Skyrim VR.",
+      "binaryDir": "${sourceDir}/build/release-msvc-vr"
     }
   ],
   "buildPresets": [
@@ -103,6 +113,12 @@
       "displayName": "2. Debug (MSVC)",
       "configurePreset": "build-debug-msvc",
       "description": "Debug build."
+    },
+    {
+      "name": "release-msvc-vr",
+      "displayName": "3. Release VR (MSVC)",
+      "configurePreset": "build-release-msvc-vr",
+      "description": "Optimized release build for Skyrim VR."
     }
   ]
 }

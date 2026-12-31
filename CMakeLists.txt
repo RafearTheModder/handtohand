@@ -1,9 +1,18 @@
 cmake_minimum_required(VERSION 3.30)
 message("Using toolchain file ${CMAKE_TOOLCHAIN_FILE}.")
 
+option(BUILD_SKYRIMVR "Build for Skyrim VR (1.4.15) instead of SE/AE" OFF)
+
+# The fourth number counts VR revisions of the same upstream version
+if(BUILD_SKYRIMVR)
+  set(HANDTOHAND_VERSION 2.0.0.1)
+else()
+  set(HANDTOHAND_VERSION 2.0.0)
+endif()
+
 project(
   HandToHand
-  VERSION 2.0.0
+  VERSION ${HANDTOHAND_VERSION}
   LANGUAGES CXX
 )
 
@@ -17,7 +26,13 @@ set(CMAKE_INTERPROCEDURAL_OPTIMIZATION_DEBUG OFF)
 set(CMAKE_OPTIMIZE_DEPENDENCIES ON)
 set(SKSE_SUPPORT_XBYAK ON)
 
-set(ENABLE_SKYRIM_VR OFF)
+if(BUILD_SKYRIMVR)
+  set(ENABLE_SKYRIM_SE OFF)
+  set(ENABLE_SKYRIM_AE OFF)
+  set(ENABLE_SKYRIM_VR ON)
+else()
+  set(ENABLE_SKYRIM_VR OFF)
+endif()
 
 include(GNUInstallDirs)
 
@@ -107,6 +122,10 @@ endif()
 
 if(BUILD_SKYRIMAE1130)
   set(BUILD_NAME ${BUILD_NAME}1130)
+endif()
+
+if(BUILD_SKYRIMVR)
+  set(BUILD_NAME ${BUILD_NAME}VR)
 endif()
 
 add_custom_command(

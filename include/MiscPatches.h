@@ -3,7 +3,8 @@
 
 namespace MiscPatches
 {
-    inline static REL::Relocation<std::uintptr_t> GetUnarmedDamageHook(REL::RelocationID(25854, 26420));
+    // SE ID 25854 is missing from released VR Address Libraries (checked up to 0.328), so VR uses the raw offset.
+    inline static REL::Relocation<std::uintptr_t> GetUnarmedDamageHook(REL::VariantID(25854, 26420, 0x3CDE00));
 
     void GetUnarmedDamage(RE::ActorValueOwner* avOwner, float* result)
     {
